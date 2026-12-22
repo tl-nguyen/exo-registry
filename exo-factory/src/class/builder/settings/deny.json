@@ -1,0 +1,5 @@
+{"permissions":{"deny":[
+"Bash(pkill:*)","Bash(killall:*)","Bash(sudo:*)",
+"Bash(git push --force:*)","Bash(git push -f:*)","Bash(git rebase:*)",
+"Bash(gh pr merge:*)"
+]}}
