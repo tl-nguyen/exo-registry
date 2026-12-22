@@ -20,10 +20,11 @@ package() {
     -C "src/$category/$name" -cf - . | gzip -n > "$output"
 }
 
-for name in autopilot builder lead qa reviewer scout; do
+for name in autopilot lead qa reviewer scout; do
   package class "$name"
 done
-package crew default-crew
+package class builder 2
+package crew default-crew 2
 package pricing api-list 2
 
 pin() {
@@ -66,12 +67,14 @@ code_bearing() {
 }
 
 autopilot=$(pin class autopilot)
-builder=$(pin class builder)
+builder_1=$(pin class builder)
+builder=$(pin class builder 2)
 lead=$(pin class lead)
 qa=$(pin class qa)
 reviewer=$(pin class reviewer)
 scout=$(pin class scout)
-default_crew=$(pin crew default-crew)
+default_crew_1=$(pin crew default-crew)
+default_crew=$(pin crew default-crew 2)
 api_list_1=$(pin pricing api-list)
 api_list=$(pin pricing api-list 2)
 autopilot_code=$(code_bearing class autopilot)
@@ -84,5 +87,5 @@ default_crew_code=$(code_bearing crew default-crew)
 api_list_code=$(code_bearing pricing api-list)
 
 cat > index.json <<EOF
-{"v":1,"packages":{"class/autopilot":{"1":{"path":"exo-factory/packages/class/autopilot-1.tar.gz","sha256":"$autopilot","code_bearing":$autopilot_code}},"class/builder":{"1":{"path":"exo-factory/packages/class/builder-1.tar.gz","sha256":"$builder","code_bearing":$builder_code}},"class/lead":{"1":{"path":"exo-factory/packages/class/lead-1.tar.gz","sha256":"$lead","code_bearing":$lead_code}},"class/qa":{"1":{"path":"exo-factory/packages/class/qa-1.tar.gz","sha256":"$qa","code_bearing":$qa_code}},"class/reviewer":{"1":{"path":"exo-factory/packages/class/reviewer-1.tar.gz","sha256":"$reviewer","code_bearing":$reviewer_code}},"class/scout":{"1":{"path":"exo-factory/packages/class/scout-1.tar.gz","sha256":"$scout","code_bearing":$scout_code}},"crew/default-crew":{"1":{"path":"exo-factory/packages/crew/default-crew-1.tar.gz","sha256":"$default_crew","code_bearing":$default_crew_code}},"pricing/api-list":{"1":{"path":"exo-factory/packages/pricing/api-list-1.tar.gz","sha256":"$api_list_1","code_bearing":false},"2":{"path":"exo-factory/packages/pricing/api-list-2.tar.gz","sha256":"$api_list","code_bearing":$api_list_code}}}}
+{"v":1,"packages":{"class/autopilot":{"1":{"path":"exo-factory/packages/class/autopilot-1.tar.gz","sha256":"$autopilot","code_bearing":$autopilot_code}},"class/builder":{"1":{"path":"exo-factory/packages/class/builder-1.tar.gz","sha256":"$builder_1","code_bearing":false},"2":{"path":"exo-factory/packages/class/builder-2.tar.gz","sha256":"$builder","code_bearing":$builder_code}},"class/lead":{"1":{"path":"exo-factory/packages/class/lead-1.tar.gz","sha256":"$lead","code_bearing":$lead_code}},"class/qa":{"1":{"path":"exo-factory/packages/class/qa-1.tar.gz","sha256":"$qa","code_bearing":$qa_code}},"class/reviewer":{"1":{"path":"exo-factory/packages/class/reviewer-1.tar.gz","sha256":"$reviewer","code_bearing":$reviewer_code}},"class/scout":{"1":{"path":"exo-factory/packages/class/scout-1.tar.gz","sha256":"$scout","code_bearing":$scout_code}},"crew/default-crew":{"1":{"path":"exo-factory/packages/crew/default-crew-1.tar.gz","sha256":"$default_crew_1","code_bearing":false},"2":{"path":"exo-factory/packages/crew/default-crew-2.tar.gz","sha256":"$default_crew","code_bearing":$default_crew_code}},"pricing/api-list":{"1":{"path":"exo-factory/packages/pricing/api-list-1.tar.gz","sha256":"$api_list_1","code_bearing":false},"2":{"path":"exo-factory/packages/pricing/api-list-2.tar.gz","sha256":"$api_list","code_bearing":$api_list_code}}}}
 EOF

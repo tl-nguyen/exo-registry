@@ -6,11 +6,19 @@ seats:
     profile: default
     escalates_to: autopilot
   builder:
-    class: builder
+    class: registry:class/builder@2
     profile: default
     per: item
     max: 3
     escalates_to: lead
+  builder-gpt:
+    class: registry:class/builder@2
+    profile: default
+    per: item
+    max: 3
+    escalates_to: lead
+    harness: opencode
+    model: openai/gpt-5.6-terra
   reviewer:
     class: reviewer
     profile: default

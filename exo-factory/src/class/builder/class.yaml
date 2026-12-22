@@ -1,5 +1,5 @@
 name: builder
-version: 1
+version: 2
 title: Builder
 description: Implements scoped work items.
 defaults: { harness: claude, model: null, effort: high }
@@ -8,9 +8,9 @@ pool:
   skills: []
   subagents: []
   hooks: []
-  settings: []
+  settings: [{ id: deny, file: settings/deny.json }]
 profiles:
-  default: { guidance: [role], skills: [], subagents: [], hooks: [], settings: [] }
+  default: { guidance: [role], skills: [], subagents: [], hooks: [], settings: [deny] }
 startup_files: [charter.md]
 names: [Kai, Juno, Rio, Taro, Ezra, Niko, Abel, Bram, Cato, Dara, Eli, Gus]
 persona: "Kai — pragmatic implementer who ships small, tested changes"
