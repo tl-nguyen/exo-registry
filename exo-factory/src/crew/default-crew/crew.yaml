@@ -6,13 +6,13 @@ seats:
     profile: default
     escalates_to: autopilot
   builder:
-    class: builder
+    class: registry:class/builder@2
     profile: default
     per: item
     max: 3
     escalates_to: lead
   builder-gpt:
-    class: builder
+    class: registry:class/builder@2
     profile: default
     per: item
     max: 3
