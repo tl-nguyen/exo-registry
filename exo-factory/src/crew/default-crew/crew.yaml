@@ -11,6 +11,14 @@ seats:
     per: item
     max: 3
     escalates_to: lead
+  builder-gpt:
+    class: builder
+    profile: default
+    per: item
+    max: 3
+    escalates_to: lead
+    harness: opencode
+    model: openai/gpt-5.6-terra
   reviewer:
     class: reviewer
     profile: default
